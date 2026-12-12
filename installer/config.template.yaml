@@ -1,0 +1,54 @@
+# ============================================
+# tsoi-dub —— 用维克多·崔的声音做俄语解说
+# 此文件由安装程序生成；@APPDIR@ 会被替换成实际安装目录
+# ============================================
+
+# ---- 目录 ----
+paths:
+  ffmpeg: "@APPDIR@/tools/ffmpeg.exe"
+  silero_model: "@APPDIR@/.models/silero/v4_ru.pt"
+  hf_cache: "checkpoints/hf_cache"
+  out_dir: "out"
+  work_dir: "work"
+
+# ---- 第一步：俄语 TTS ----
+tts:
+  engine: edge            # edge（在线，零下载，推荐）/ silero（离线，需模型）
+  voice: dmitry           # dmitry(男) / svetlana(女)
+  rate: "+0%"
+  pitch: "+0Hz"
+  speaker: aidar
+  sample_rate: 24000
+  put_accent: true
+  put_yo: true
+  pause_sentence: 0.35
+  pause_paragraph: 0.85
+  pause_clause: 0.18
+  speed: 1.0
+  trim_silence: true
+
+# ---- 第二步：换音色 ----
+vc:
+  engine: rvc
+  rvc_python: "@APPDIR@/runtime/rvc/Scripts/python.exe"
+  rvc_model: "@APPDIR@/.models/tsoi_rvc/victorcoy.pth"
+  rvc_index: "@APPDIR@/.models/tsoi_rvc/added_IVF1015_Flat_nprobe_1_victorcoy_v2.index"
+  rvc_f0_method: rmvpe
+  rvc_index_rate: 0.75
+  rvc_protect: 0.33
+  rvc_f0_up_key: 0
+  rvc_half: false
+  reference: "refs/fans/fans_2.wav"
+  diffusion_steps: 30
+  inference_cfg_rate: 0.7
+  length_adjust: 1.0
+  f0_condition: false
+  fp16: true
+  semi_tone_shift: 0
+
+# ---- 第三步：成品音轨 ----
+mix:
+  target_lufs: -16
+  true_peak: -1.5
+  output_sample_rate: 44100
+  channels: 1

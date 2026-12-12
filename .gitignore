@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+envs/
+
+# 本机配置（含本机绝对路径，不要提交）
+config.yaml
+installer/dist/
+dist/
+
+# 模型与权重（体积大 + 第三方版权，不入库）
+checkpoints/
+models/
+*.pth
+*.pt
+*.index
+*.bin
+*.safetensors
+*.onnx
+
+# 素材与产出（访谈/歌曲音频有版权，不入库）
+refs/
+out/
+work/
+
+# 打包临时
+*.spec
+build/
+
+# 工具与日志
+.dsh/
+*.log
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Windows 快捷方式
+*.lnk

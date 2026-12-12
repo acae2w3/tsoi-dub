@@ -1,0 +1,14 @@
+# 主环境（TTS + 编排 + Seed-VC）
+# RVC 依赖 fairseq 老栈，装不进同一个环境，见 README 的「RVC 环境」一节
+
+torch==2.6.0
+torchaudio==2.6.0
+numpy==1.26.4
+transformers==4.46.3
+seed-vc==0.4.3
+edge-tts>=7.0.0
+PyQt5>=5.15.11
+PyYAML>=6.0
+soundfile>=0.12
+librosa>=0.10
+scipy>=1.10

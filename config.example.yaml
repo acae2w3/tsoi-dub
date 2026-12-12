@@ -1,0 +1,61 @@
+# ============================================
+# tsoi-dub 配置示例
+# 复制为 config.yaml 后按本机情况修改路径
+#     copy config.example.yaml config.yaml
+# 修改完运行：python -m tsoi_dub.cli check
+# ============================================
+
+# ---- 目录（可用绝对路径，也可写成相对本仓库根目录的路径）----
+paths:
+  ffmpeg: "ffmpeg"                              # 装进 PATH 就写 ffmpeg；否则写完整路径
+  silero_model: "models/silero/v4_ru.pt"        # 仅 silero 引擎需要；没有可忽略
+  hf_cache: "checkpoints/hf_cache"
+  out_dir: "out"
+  work_dir: "work"
+
+# ---- 第一步：俄语 TTS ----
+tts:
+  engine: edge            # edge（在线，零下载，推荐）/ silero（离线，需模型）
+  voice: dmitry           # dmitry(男) / svetlana(女)
+  rate: "+0%"
+  pitch: "+0Hz"
+  speaker: aidar
+  sample_rate: 24000
+  put_accent: true
+  put_yo: true
+  pause_sentence: 0.35
+  pause_paragraph: 0.85
+  pause_clause: 0.18
+  speed: 1.0
+  trim_silence: true
+
+# ---- 第二步：换音色 ----
+vc:
+  engine: rvc             # rvc（推荐）/ seedvc
+
+  # --- RVC ---
+  # RVC 依赖 fairseq，和主环境冲突，建议单独建一个 venv 并用 rvc-python
+  rvc_python: "C:/path/to/rvc/venv/Scripts/python.exe"
+  rvc_model: "models/victorcoy.pth"
+  rvc_index: "models/victorcoy.index"
+  rvc_f0_method: rmvpe
+  rvc_index_rate: 0.75
+  rvc_protect: 0.33
+  rvc_f0_up_key: 0
+  rvc_half: false
+
+  # --- Seed-VC（备选，无需训练好的模型，只要一段参考音）---
+  reference: "refs/ref.wav"
+  diffusion_steps: 30
+  inference_cfg_rate: 0.7
+  length_adjust: 1.0
+  f0_condition: false
+  fp16: true
+  semi_tone_shift: 0
+
+# ---- 第三步：成品音轨 ----
+mix:
+  target_lufs: -16
+  true_peak: -1.5
+  output_sample_rate: 44100
+  channels: 1
